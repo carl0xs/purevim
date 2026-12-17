@@ -55,6 +55,11 @@ end)
 later(function()
 	require("core.keymaps")
 end)
+-- Colorscheme: `false` keeps Neovim's default, a string selects a Neovim
+-- theme, a table configures PureVim's own theme (see early_init.example.lua).
+run_if_feat_enabled("colorscheme", function(opts)
+	require("core.colorscheme").setup(opts)
+end)
 
 run_if_feat_enabled("git", function(opts)
 	require("core.integrations.git").setup(opts)
@@ -100,7 +105,6 @@ end)
 run_if_feat_enabled("format", function(opts)
 	require("core.format").setup(opts)
 end)
-
 -- Modules are loaded deferred (in order), so this runs after all of them.
 -- Hook user tweaks with: autocmd User PureVimLoaded
 later(function()
