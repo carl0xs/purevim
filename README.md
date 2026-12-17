@@ -193,6 +193,13 @@ cp ~/.config/nvim/early_init.example.lua ~/.config/nvim/early_init.lua
 
   ```lua
   vim.g.purevim_features = {
+  	-- colorscheme = "habamax", -- any Neovim theme (default: "purevim")
+  	-- colorscheme = false,     -- keep Neovim's default
+  	-- colorscheme = {          -- customize PureVim's theme
+  	-- 	transparent = true,
+  	-- 	colors = { yellow = "#ffdd33" },
+  	-- 	italics = { comments = true, keywords = true },
+  	-- },
   	-- dashboard = false,
   	-- lazygit = false,
   	-- usql = false,
@@ -202,24 +209,32 @@ cp ~/.config/nvim/early_init.example.lua ~/.config/nvim/early_init.lua
   }
   ```
 
+`colorscheme` is the single entry point: a string picks any theme available in
+Neovim's `colors/` (including `purevim`), a table configures PureVim's theme
+(`name`, `transparent`, `colors`, `italics`), and `false` skips color setup.
+Palette keys and italic groups are defined in `colors/purevim.lua`.
+
 ### Running code after PureVim loads
 
 PureVim loads its modules deferred (`vim.defer_fn`) to keep startup fast, so
-code at the top level of `early_init.lua` runs *before* them. For keymaps,
-highlights or colorscheme tweaks that must win over the defaults, use the
-native `User PureVimLoaded` event, fired once every module is loaded:
+code at the top level of `early_init.lua` runs *before* them. For keymaps or
+highlight tweaks that must win over the defaults, use the native
+`User PureVimLoaded` event, fired once every module is loaded:
 
 ```lua
 vim.api.nvim_create_autocmd("User", {
 	pattern = "PureVimLoaded",
 	once = true,
 	callback = function()
-		vim.cmd.colorscheme("habamax")
 		vim.keymap.set("n", "<leader>tt", ":split | terminal<CR>", { desc = "Open terminal" })
 		vim.api.nvim_set_hl(0, "StatusLine", { fg = "#cdd6f4", bg = "#11111b" })
 	end,
 })
 ```
+
+Pick the theme with the `colorscheme` feature instead of calling
+`:colorscheme` here: this event runs *after* the modules, so switching themes
+at this point clears the highlights they just defined.
 
 > `post_init.lua` was removed: the event above replaces it.
 

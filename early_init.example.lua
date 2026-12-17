@@ -11,6 +11,16 @@
 
 -- Feature toggles: `false` disables a feature, a table configures it
 vim.g.purevim_features = {
+	-- Colorscheme: a Neovim theme name, a config table for PureVim's own theme,
+	-- or false to keep Neovim's default.
+	-- colorscheme = "habamax",
+	-- colorscheme = false,
+	-- colorscheme = {
+	-- 	name = "purevim",
+	-- 	transparent = true,
+	-- 	colors = { yellow = "#ffdd33", niagara = "#96a6c8" },
+	-- 	italics = { comments = true, keywords = true, functions = true },
+	-- },
 	-- dashboard = false,
 	-- lazygit = false,
 	-- usql = false,
@@ -27,13 +37,14 @@ vim.g.purevim_features = {
 	-- },
 }
 
--- Everything that must run after PureVim (keymaps, highlights, colorscheme
--- tweaks...) goes in this autocmd, fired once all modules are loaded.
+-- Everything that must run after PureVim (keymaps, highlight tweaks...) goes
+-- in this autocmd, fired once all modules are loaded. Set the theme in the
+-- `colorscheme` feature above: running :colorscheme here would clear the
+-- highlights defined by the other modules.
 vim.api.nvim_create_autocmd("User", {
 	pattern = "PureVimLoaded",
 	once = true,
 	callback = function()
-		-- vim.cmd.colorscheme("habamax")
 		-- vim.keymap.set("n", "<leader>tt", ":split | terminal<CR>", { desc = "Open terminal" })
 		-- vim.api.nvim_set_hl(0, "StatusLine", { fg = "#cdd6f4", bg = "#11111b" })
 	end,
